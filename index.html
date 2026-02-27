@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Trắc Nghiệm Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <section id="auth-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2 id="auth-title">Đăng Nhập</h2>
+                    <form id="auth-form">
+                        <div class="input-group" id="group-fullname" style="display: none;">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fullname" placeholder="Tên người dùng">
+                        </div>
+                        <div class="input-group" id="group-email" style="display: none;">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" placeholder="Email">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-user-circle"></i>
+                            <input type="text" id="username" placeholder="Tên đăng nhập" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Mật khẩu" required>
+                        </div>
+                        <div class="input-group" id="group-repassword" style="display: none;">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="repassword" placeholder="Xác nhận mật khẩu">
+                        </div>
+                        <p id="auth-error" class="error-msg"></p>
+                        <button type="submit" class="btn btn-primary" id="btn-submit">Đăng Nhập</button>
+                    </form>
+                    <p class="auth-switch">
+                        <span id="auth-switch-text">Chưa có tài khoản?</span> 
+                        <a href="#" id="auth-switch-link">Đăng ký ngay</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="home-page" class="page">
+            <header>
+                <div class="logo"><i class="fas fa-fire"></i> PTITquiz</div>
+                <div class="user-info">
+                    <span id="display-name">Người dùng</span>
+                    <button id="btn-logout" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </header>
+            <main class="container">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-exam" placeholder="Tìm kiếm kỳ thi...">
+                    </div>
+                    <div class="filter-box">
+                        <select id="filter-status">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="free">Truy cập tự do</option>
+                            <option value="scheduled">Có thời hạn</option>
+                        </select>
+                    </div>
+                </div>
+                <h3 class="section-title">Danh sách kỳ thi</h3>
+                <div id="exam-list" class="grid-container">
+                    </div>
+            </main>
+        </section>
+
+        <section id="quiz-page" class="page">
+            <header class="quiz-header">
+                <h2 id="quiz-title">Tên Bài Thi</h2>
+                <div class="timer">
+                    <i class="fas fa-clock"></i> <span id="time-left">00:00</span>
+                </div>
+                <button id="btn-submit-quiz" class="btn btn-warning">Nộp Bài</button>
+            </header>
+            <main class="container">
+                <div id="questions-container">
+                    </div>
+            </main>
+        </section>
+
+        <section id="result-page" class="page">
+            <header>
+                <div class="logo"><i class="fas fa-fire"></i> PTITquiz</div>
+                <button id="btn-back-home" class="btn btn-primary">Về Trang Chủ</button>
+            </header>
+            <main class="container">
+                <div class="result-summary">
+                    <h2>Kết Quả Bài Thi</h2>
+                    <div class="score-circle">
+                        <span id="score-text">0/10</span>
+                        <small>Điểm số</small>
+                    </div>
+                    <div class="statistics">
+                        <div class="stat-item correct"><i class="fas fa-check-circle"></i> Đúng: <span id="stat-correct">0</span></div>
+                        <div class="stat-item wrong"><i class="fas fa-times-circle"></i> Sai: <span id="stat-wrong">0</span></div>
+                        <div class="stat-item skip"><i class="fas fa-minus-circle"></i> Bỏ qua: <span id="stat-skip">0</span></div>
+                    </div>
+                </div>
+                <h3 class="section-title">Chi tiết câu trả lời</h3>
+                <div id="review-container">
+                    </div>
+            </main>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
